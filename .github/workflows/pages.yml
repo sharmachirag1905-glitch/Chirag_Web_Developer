@@ -1,0 +1,45 @@
+name: Deploy Veltrix to GitHub Pages
+
+on:
+  push:
+    branches:
+      - sharmachirag1905-glitch-veltrix-website
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/assets
+          cp index.html about.html appointment.html reviews.html config.js script.js styles.css _site/
+          cp assets/veltrix-logo.png _site/assets/
+          sed -i 's/window.VELTRIX_CHAT_STATIC_HOST = false;/window.VELTRIX_CHAT_STATIC_HOST = true;/' _site/config.js
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

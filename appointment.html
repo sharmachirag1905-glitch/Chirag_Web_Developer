@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Book a conversation with Veltrix Web Systems about your next website project.">
+  <title>Appointment — Veltrix Web Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Veltrix Web Systems home"><img class="brand-logo" src="assets/veltrix-logo.png" alt="Veltrix Web Systems"></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html">About</a><a class="is-active" aria-current="page" href="appointment.html">Appointment</a><a href="reviews.html">Reviews</a><a class="nav-cta" href="appointment.html">Let's talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="appointment-layout page-shell">
+      <div class="appointment-intro">
+        <p class="eyebrow"><span class="status-dot"></span> YOUR FIRST STEP, NO PRESSURE</p>
+        <h1>Let's talk<br><span class="gradient-text">possibility.</span></h1>
+        <p class="page-lede">Tell us a little about what you have in mind. We’ll get back to you to find a time that works.</p>
+        <div class="appointment-note"><span class="note-icon" aria-hidden="true">✳</span><p><strong>A good conversation starts here.</strong><br>Share the outline. Bring the big questions. We’ll take it from there.</p></div>
+        <a class="contact-direct" href="mailto:chirag.sharma24009@gmail.com"><span>Prefer email?</span><br>chirag.sharma24009@gmail.com <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="form-card">
+        <div class="form-heading"><span class="eyebrow">APPOINTMENT REQUEST</span><span class="form-step">01 <span>/</span> 01</span></div>
+        <form id="appointment-form">
+          <div class="form-row">
+            <label class="field"><span>Your name <b>*</b></span><input name="name" type="text" autocomplete="name" placeholder="How should we address you?" required></label>
+            <label class="field"><span>Email address <b>*</b></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          </div>
+          <div class="form-row">
+            <label class="field"><span>What are you looking for?</span><select name="service"><option value="">Choose a starting point</option><option>Website design</option><option>Website development</option><option>Design and development</option><option>Not sure yet</option></select></label>
+            <label class="field"><span>Ideal date</span><input name="preferred_date" type="date"></label>
+          </div>
+          <label class="field"><span>A little about your project</span><textarea name="message" rows="4" placeholder="The idea, the goal, the part you’re excited about…"></textarea></label>
+          <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+          <button class="button button--primary form-submit" type="submit">Send appointment request <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-privacy">Your details are only used to respond to your request.</p>
+        </form>
+      </div>
+      <div class="appointment-orbit" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer class="site-footer page-shell"><a class="brand" href="index.html" aria-label="Veltrix Web Systems home"><img class="brand-logo" src="assets/veltrix-logo.png" alt="Veltrix Web Systems"></a><p>Thoughtful websites. Distinctly yours.</p><a class="footer-email" href="mailto:chirag.sharma24009@gmail.com">chirag.sharma24009@gmail.com <span aria-hidden="true">↗</span></a><span class="footer-copy">© <span data-year></span> Veltrix Web Systems</span></footer>
+</body>
+</html>
